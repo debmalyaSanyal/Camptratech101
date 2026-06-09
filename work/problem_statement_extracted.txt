@@ -1,0 +1,37 @@
+Problem 1     SRT & Video Merge with Timeline Preview
+Overview
+Build a web application that allows a user to upload a video file and one or more SRT (SubRip subtitle) files, preview the combined output on a timeline editor, make adjustments, and export a single integrated video with the audio/subtitles baked in.
+Background & Motivation
+Content creators and educators frequently record raw videos and produce subtitle or narration tracks separately. Merging these manually requires familiarity with tools like FFmpeg, which creates friction. This POC must eliminate that friction with an intuitive drag-and-drop UI and a real-time timeline preview — similar to the merge experience in other tools.
+Functional Requirements
+Upload & Validation: Accept video files in MP4, MOV, and WebM formats (max 500 MB). Accept one or more SRT files. Validate that each SRT file is well-formed; display inline error messages for malformed timestamps or missing sequences.
+Timeline Editor: Display a horizontal timeline with the video track on one row and each SRT track on a separate row below it. Each subtitle cue must appear as a draggable block on the SRT track. Allow the user to drag cue blocks left/right to shift their start time. Allow cue blocks to be resized from either edge to change duration. Show a time ruler at the top with markers at every 1-second interval (or 5-second intervals for videos longer than 10 minutes).
+Subtitle Preview Panel: A video player above the timeline that plays the video and renders subtitles in real time as the playhead moves. Subtitles must reflect any edits made in the timeline immediately (no page reload). Controls: play, pause, seek-by-click on the timeline, and a playback-speed selector (0.5×, 1×, 1.5×, 2×).
+Cue Editing: Double-clicking a cue block opens an inline text editor. The user can edit the subtitle text. Changes must be reflected in the preview instantly.
+Conflict Detection: If two cue blocks on the same SRT track overlap in time, highlight both blocks in red and show a warning banner. Prevent export until all conflicts are resolved.
+Export: On clicking Export, merge video and all SRT tracks using FFmpeg (server-side). Burn subtitles into the video (hardcoded) OR embed them as a soft subtitle stream — user chooses via a toggle. Show a progress bar during processing. Provide a download link once complete.
+UI / UX Requirements
+The timeline must be horizontally scrollable and zoomable (zoom in/out buttons or Ctrl + scroll).
+A mini-map (condensed view) at the bottom of the timeline shows the full video duration and highlights the currently visible window.
+Undo / Redo support (minimum 20 steps) for all timeline edits.
+Keyboard shortcuts: Space to play/pause, Left/Right arrows to nudge selected cue by 100 ms, Delete to remove selected cue.
+Responsive layout: usable on screens 1280 px wide and above. No mobile requirement.
+Technical Constraints
+Acceptance Criteria
+Out of Scope
+Multi-language subtitle translation.
+Cloud storage or user authentication.
+Support for ASS/SSA or VTT subtitle formats (SRT only for POC).
+POC Problem Statements | Fresher Onboarding Programme  |   Problem 1: SRT & Video Merge
+Frontend | React (or plain HTML/JS/CSS — team's choice)
+Backend | Node.js or Python FastAPI
+Video proc. | FFmpeg — must be invoked server-side; no client-side WASM FFmpeg
+File storage | Local disk for POC; no cloud storage required
+Browser | Latest Chrome & Firefox
+Feature | Description | Acceptance Criteria
+SRT Upload | User uploads a valid SRT and an MP4 video | Timeline renders within 3 seconds; subtitle cues appear as blocks
+Cue drag & drop | User drags a cue block 2 seconds to the right | Preview reflects new timing immediately; no page reload needed
+Conflict warning | Two cues overlap on the same track | Both blocks turn red; export button is disabled
+Export — hardcode | User clicks Export with hardcode toggle on | Downloaded video has subtitles visibly burned in at correct timestamps
+Export — soft sub | User clicks Export with soft subtitle toggle on | Downloaded video has a subtitle stream; subtitles show in VLC
+Undo/Redo | User drags a cue, then presses Ctrl+Z | Cue returns to original position

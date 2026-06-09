@@ -1,0 +1,9 @@
+data/
+subtitle_studio.db
+__pycache__/
+.venv/
+node_modules/
+dist/
+.env
+.DS_Store
+*.log
